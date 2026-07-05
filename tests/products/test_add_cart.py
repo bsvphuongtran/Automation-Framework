@@ -14,7 +14,7 @@ Khi đang hiển thị màn hình Product
 """
 )
 class TestAddCart:
-    @allure.title("Test_007: Add_cart")
+    @allure.title("Test_009: Add_cart")
     @pytest.mark.products
     def test_add_to_cart_increments_cart_badge(self, access_to_home_screen):
         products = access_to_home_screen

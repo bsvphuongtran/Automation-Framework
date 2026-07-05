@@ -18,7 +18,7 @@ Hiển thị các sản phẩm đã add
 """
 )
 class TestYourCart:
-    @allure.title("Test_008: Your_Cart")
+    @allure.title("Test_010: Your_Cart")
     @pytest.mark.cart
     def test_cart_icon_shows_your_cart_with_added_products(self, access_to_home_screen):
         products = access_to_home_screen

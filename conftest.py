@@ -4,16 +4,55 @@ import pytest
 from dotenv import load_dotenv
 from playwright.sync_api import Page
 
+from helpers.test_data import get_user
 from pages.login_page import LoginPage
 from pages.products_page import ProductsPage
 
 load_dotenv()
 
 BASE_URL = os.getenv("URL", "https://www.saucedemo.com/")
-VALID_USERNAME = os.getenv("VALID_USERNAME", "standard_user")
-VALID_PASSWORD = os.getenv("VALID_PASSWORD", "secret_sauce")
-INVALID_USERNAME = os.getenv("INVALID_USERNAME", "wrong_user")
-INVALID_PASSWORD = os.getenv("INVALID_PASSWORD", "wrong_password")
+ACTION_TIMEOUT_MS = int(os.getenv("ACTION_TIMEOUT_MS", "10000"))
+NAVIGATION_TIMEOUT_MS = int(os.getenv("NAVIGATION_TIMEOUT_MS", "30000"))
+TEST_TIMEOUT_MS = int(os.getenv("TEST_TIMEOUT_MS", "30000"))
+
+_valid_user = get_user("validUser", source="json")
+_invalid_user = get_user("invalidUser", source="csv")
+
+
+def _env_or_default(key: str, default: str) -> str:
+    value = os.getenv(key)
+    return value if value else default
+
+
+VALID_USERNAME = _env_or_default("VALID_USERNAME", _valid_user["username"])
+VALID_PASSWORD = _env_or_default("VALID_PASSWORD", _valid_user["password"])
+INVALID_USERNAME = _env_or_default("INVALID_USERNAME", _invalid_user["username"])
+INVALID_PASSWORD = _env_or_default("INVALID_PASSWORD", _invalid_user["password"])
+
+
+@pytest.fixture(scope="session")
+def browser_type_launch_args():
+    headless = os.getenv("HEADLESS", "true").lower() == "true"
+    return {"headless": headless}
+
+
+@pytest.fixture(scope="session")
+def browser_context_args():
+    return {"base_url": BASE_URL}
+
+
+@pytest.fixture(autouse=True)
+def configure_playwright_timeouts(page: Page):
+    page.set_default_timeout(ACTION_TIMEOUT_MS)
+    page.set_default_navigation_timeout(NAVIGATION_TIMEOUT_MS)
+
+
+@pytest.fixture
+def test_users():
+    return {
+        "valid": get_user("validUser", source="json"),
+        "invalid": get_user("invalidUser", source="csv"),
+    }
 
 
 @pytest.fixture

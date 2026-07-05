@@ -13,7 +13,7 @@ from pages.cart_page import CartPage
 """
 )
 class TestRemoveProductYourCart:
-    @allure.title("Test_009: Remove_Product_Your_Cart")
+    @allure.title("Test_011: Remove_Product_Your_Cart")
     @pytest.mark.cart
     def test_remove_first_product_from_cart(self, access_to_cart_with_product):
         cart = CartPage(access_to_cart_with_product.page)

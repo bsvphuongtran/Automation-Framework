@@ -1,5 +1,7 @@
 pytest
 playwright
 pytest-playwright
+pytest-xdist
+pytest-timeout
 allure-pytest
 python-dotenv

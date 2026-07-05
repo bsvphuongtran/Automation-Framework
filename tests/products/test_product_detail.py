@@ -14,7 +14,7 @@ Khi đang hiển thị màn hình Product
 """
 )
 class TestProductDetail:
-    @allure.title("Test_006: Product_Detail")
+    @allure.title("Test_008: Product_Detail")
     @pytest.mark.products
     def test_click_product_title_shows_detail_screen(self, access_to_home_screen):
         products = access_to_home_screen
